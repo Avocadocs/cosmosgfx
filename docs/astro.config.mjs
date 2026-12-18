@@ -5,7 +5,6 @@ import starlight from '@astrojs/starlight';
 // https://astro.build/config
 export default defineConfig({
     site: 'https://avocadocs.github.io',
-    base: '/cosmosgfx',
 	integrations: [
 		starlight({
 			title: 'My Docs',
