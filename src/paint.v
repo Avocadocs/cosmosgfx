@@ -50,7 +50,7 @@ pub mut:
 
 fn solid_paint(c Color) PaintRecord {
 	return PaintRecord{
-		data: [c.r, c.b, c.b, c.a]!
+		data: [c.r, c.g, c.b, c.a]!
 	}
 }
 
