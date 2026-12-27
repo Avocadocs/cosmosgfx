@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Exclude kb_text library from stats
+src/thirdparty/kb_text_shape.h -linguist-vendored
