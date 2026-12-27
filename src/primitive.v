@@ -141,7 +141,7 @@ fn new_image_tile_primitive(t ImageTileArgs) Primitive {
 // new_shadow_primitive turns an expanded ShadowGeometry into an instance.
 // kind is .shadow_rect, .shadow_circle or .shadow_image.
 fn new_shadow_primitive(g ShadowGeometry, kind PrimitiveKind, s Shadow) Primitive {
-	cr, cg, cb, ca := shadow_color_parts(s.color)
+	cr, cg, cb, ca := s.color
 	return Primitive{
 		bounds: [g.x, g.y, g.w, g.h]!
 		uv:     [cr, cg, cb, ca]!

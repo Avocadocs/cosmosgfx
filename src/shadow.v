@@ -55,10 +55,6 @@ fn shadow_geometry(sx f32, sy f32, sw f32, sh f32, radius f32, s Shadow) ShadowG
 	}
 }
 
-fn shadow_color_parts(c Color) (f32, f32, f32, f32) {
-	return f32(c.r) / 255.0, f32(c.g) / 255.0, f32(c.b) / 255.0, f32(c.a) / 255.0
-}
-
 // draw_shadow_rect emits a rounded-box silhouette shadow. It does not draw the
 // source rectangle; use draw_rect_with_shadow for shadow + object.
 pub fn (mut ctx Context) draw_shadow_rect(x f32, y f32, w f32, h f32, radius f32, s Shadow) {
