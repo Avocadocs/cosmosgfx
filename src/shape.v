@@ -1,5 +1,7 @@
 module cosmosgfx
 
+import v.checker.tests.modules.private_struct_field_read_err.fieldvis { Circle }
+
 // shape.v: rectangles and circles.
 //
 // This file only decides WHAT to draw (shadow, border, fill, in painter's
@@ -18,9 +20,18 @@ module cosmosgfx
 // DrawShapeParams carries optional effects. The plain draw_rect/draw_circle
 // calls behave exactly like an empty params struct.
 @[params]
-pub struct DrawShapeParams {
+pub struct RectParams {
 pub:
 	radius       f32
+	blur         f32
+	shadow       Shadow
+	border_width f32
+	border_color Color
+}
+
+@[params]
+pub struct CircleParams {
+pub:
 	blur         f32
 	shadow       Shadow
 	border_width f32
@@ -31,25 +42,12 @@ pub:
 // Rectangles
 // ---------------------------------------------------------------------------
 
-pub fn (mut ctx Context) draw_rect(x f32, y f32, w f32, h f32, r f32, c Color) {
-	ctx.rect_filled(x, y, w, h, solid_fill(c), DrawShapeParams{
-		radius: r
-	})
-}
-
-pub fn (mut ctx Context) draw_rect_ex(x f32, y f32, w f32, h f32, fill Paint, params DrawShapeParams) {
+pub fn (mut ctx Context) draw_rect(x f32, y f32, w f32, h f32, r f32, fill Paint, params RectParams) {
 	ctx.rect_filled(x, y, w, h, ctx.resolve_fill(fill), params)
 }
 
-pub fn (mut ctx Context) draw_rect_with_shadow(x f32, y f32, w f32, h f32, r f32, c Color, s Shadow) {
-	ctx.rect_filled(x, y, w, h, solid_fill(c), DrawShapeParams{
-		radius: r
-		shadow: s
-	})
-}
-
 // rect_filled draws shadow, border and fill in painter's order.
-fn (mut ctx Context) rect_filled(x f32, y f32, w f32, h f32, fill ResolvedFill, params DrawShapeParams) {
+fn (mut ctx Context) rect_filled(x f32, y f32, w f32, h f32, fill ResolvedFill, params RectParams) {
 	bw := params.border_width
 	if params.shadow.enabled() {
 		ctx.draw_shadow_rect(x - bw, y - bw, w + bw * 2, h + bw * 2, params.radius + bw,
@@ -66,21 +64,11 @@ fn (mut ctx Context) rect_filled(x f32, y f32, w f32, h f32, fill ResolvedFill, 
 // Circles (x, y is the centre)
 // ---------------------------------------------------------------------------
 
-pub fn (mut ctx Context) draw_circle(x f32, y f32, r f32, c Color) {
-	ctx.circle_filled(x, y, r, solid_fill(c), DrawShapeParams{})
-}
-
-pub fn (mut ctx Context) draw_circle_ex(x f32, y f32, r f32, fill Paint, params DrawShapeParams) {
+pub fn (mut ctx Context) draw_circle(x f32, y f32, r f32, fill Paint, params CircleParams) {
 	ctx.circle_filled(x, y, r, ctx.resolve_fill(fill), params)
 }
 
-pub fn (mut ctx Context) draw_circle_with_shadow(x f32, y f32, r f32, c Color, s Shadow) {
-	ctx.circle_filled(x, y, r, solid_fill(c), DrawShapeParams{
-		shadow: s
-	})
-}
-
-fn (mut ctx Context) circle_filled(x f32, y f32, r f32, fill ResolvedFill, params DrawShapeParams) {
+fn (mut ctx Context) circle_filled(x f32, y f32, r f32, fill ResolvedFill, params CircleParams) {
 	bw := params.border_width
 	if params.shadow.enabled() {
 		ctx.draw_shadow_circle(x, y, r + bw, params.shadow)

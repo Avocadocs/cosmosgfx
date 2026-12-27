@@ -243,21 +243,9 @@ fn stroke_offsets(sw f32) [16]f32 {
 		f32(-d), f32(d), f32(-d), f32(-d), f32(d), f32(d), f32(d)]!
 }
 
-// draw_text renders text with its first line box starting at (x, y), filled
-// with a flat colour. Explicit newlines start new lines; line_height is the
-// baseline-to-baseline distance. The call emits one instance per visible glyph
-// in painter's order, so text is clipped and depth-ordered exactly like every
-// other primitive.
-pub fn (mut ctx Context) draw_text(text string, x f32, y f32, size f32, font Font, color Color, params TextParams) {
-	ctx.draw_text_filled(text, x, y, size, font, TextFill{
-		mode:  .solid
-		color: color
-	}, params)
-}
-
 // draw_text_ex is draw_text with any Paint: a Color, a Gradient across the whole
 // string, or an ImageFill mapped over the whole string.
-pub fn (mut ctx Context) draw_text_ex(text string, x f32, y f32, size f32, font Font, fill Paint, params TextParams) {
+pub fn (mut ctx Context) draw_text(text string, x f32, y f32, size f32, font Font, fill Paint, params TextParams) {
 	ctx.draw_text_filled(text, x, y, size, font, text_fill_from_paint(fill), params)
 }
 
