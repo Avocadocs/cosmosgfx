@@ -42,7 +42,7 @@ pub:
 // Rectangles
 // ---------------------------------------------------------------------------
 
-pub fn (mut ctx Context) draw_rect(x f32, y f32, w f32, h f32, r f32, fill Paint, params RectParams) {
+pub fn (mut ctx Context) draw_rect(x f32, y f32, w f32, h f32, fill Paint, params RectParams) {
 	ctx.rect_filled(x, y, w, h, ctx.resolve_fill(fill), params)
 }
 
