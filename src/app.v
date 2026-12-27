@@ -80,8 +80,7 @@ fn sapp_frame(user_data voidptr) {
 
 	// 4. Render submission.
 	ctx.render_sw.restart()
-	action := gfx.create_clear_pass_action(f32(ctx.bg_color.r) / 255.0, f32(ctx.bg_color.g) / 255.0,
-		f32(ctx.bg_color.b) / 255.0, f32(ctx.bg_color.a) / 255.0)
+	action := gfx.create_clear_pass_action(ctx.bg_color.r, ctx.bg_color.g, ctx.bg_color.b, ctx.bg_color.a)
 	pass := sapp.create_default_pass(action)
 	gfx.begin_pass(&pass)
 	ctx.draw_frame()
