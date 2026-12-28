@@ -4,6 +4,8 @@ An immediate mode 2D graphics library for [V](https://vlang.io), built on Sokol.
 
 > **Status:** early development (0.1.0). The API may change.
 
+![A dashboard drawn with cosmosgfx](examples/screenshot.png)
+
 ## Features
 
 - Rectangles, rounded rectangles and circles
