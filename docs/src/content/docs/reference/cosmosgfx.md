@@ -233,6 +233,7 @@ const max_transform_depth = 32
 ```v
 fn conic_gradient(angle f32, stops ...ColorStop) Gradient
 ```
+conic_gradient creates a conic gradient sweeping clockwise. angle is the start angle in degrees measured clockwise from 12 o'clock (top).
 
 [[Return to contents]](#Contents)
 
@@ -282,6 +283,7 @@ fn hsla(h f32, s f32, l f32, a f32) Color
 ```v
 fn linear_gradient(angle f32, stops ...ColorStop) Gradient
 ```
+linear_gradient creates a linear gradient. angle is in degrees clockwise from "up" (CSS convention): 0 goes bottom to top, 90 left to right, 180 top to bottom.
 
 [[Return to contents]](#Contents)
 
@@ -324,6 +326,7 @@ fn oklcha(l f32, c f32, h f32, alpha f32) Color
 ```v
 fn radial_gradient(angle f32, stops ...ColorStop) Gradient
 ```
+radial_gradient creates a radial gradient from the centre outwards. angle is accepted for symmetry with the other constructors and ignored.
 
 [[Return to contents]](#Contents)
 
@@ -840,7 +843,7 @@ pub mut:
 struct Gradient {
 pub:
 	kind  GradientKind = .linear
-	angle f32 // degree
+	angle f32 // degrees, CSS convention (see linear_gradient and conic_gradient)
 	stops []ColorStop
 }
 ```
@@ -897,7 +900,7 @@ pub mut:
 
 PaintRecord is one paint table entry. data and data2 are written to two parallel storage buffers:
 
-data:  solid    (r, g, b, a)        a >= 0 gradient (row, 0, 0, -mode)  mode 1 linear, 2 radial, 3 conic image    (layer, kind, opacity, -4) data2: image    (u0, v0, u1, v1)
+data:  solid    (r, g, b, a)        a >= 0 gradient (row, angle_rad, 0, -mode)  mode 1 linear, 2 radial, 3 conic image    (layer, kind, opacity, -4) data2: image    (u0, v0, u1, v1)
 
 [[Return to contents]](#Contents)
 

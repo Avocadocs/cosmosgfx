@@ -1,5 +1,7 @@
 module cosmosgfx
 
+import math
+
 // paint.v: what shapes and text can be filled with, and how a fill reaches the GPU.
 //
 //   Paint          Color | Gradient | ImageFill: the public type
@@ -39,7 +41,7 @@ pub mut:
 // parallel storage buffers:
 //
 //   data:  solid    (r, g, b, a)        a >= 0
-//          gradient (row, 0, 0, -mode)  mode 1 linear, 2 radial, 3 conic
+//          gradient (row, angle_rad, 0, -mode)  mode 1 linear, 2 radial, 3 conic
 //          image    (layer, kind, opacity, -4)
 //   data2: image    (u0, v0, u1, v1)
 pub struct PaintRecord {
@@ -54,14 +56,14 @@ fn solid_paint(c Color) PaintRecord {
 	}
 }
 
-fn gradient_paint(cache_row u16, typ GradientKind) PaintRecord {
-	marker := match typ {
+fn gradient_paint(cache_row u16, kind GradientKind, angle f32) PaintRecord {
+	marker := match kind {
 		.linear { f32(-1.0) }
 		.radial { f32(-2.0) }
 		.conic { f32(-3.0) }
 	}
 	return PaintRecord{
-		data: [f32(cache_row), 0.0, 0.0, marker]!
+		data: [f32(cache_row), angle * (f32(math.pi) / 180.0), 0.0, marker]!
 	}
 }
 
@@ -97,7 +99,7 @@ fn (mut ctx Context) resolve_fill(fill Paint) ResolvedFill {
 		Gradient {
 			row := ctx.gradients.get(fill)
 			ResolvedFill{
-				paint_id: ctx.add_paint(gradient_paint(row, fill.kind))
+				paint_id: ctx.add_paint(gradient_paint(row, fill.kind, fill.angle))
 			}
 		}
 		ImageFill {

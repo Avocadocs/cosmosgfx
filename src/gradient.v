@@ -22,7 +22,7 @@ pub:
 pub struct Gradient {
 pub:
 	kind  GradientKind = .linear
-	angle f32 // degree
+	angle f32 // degrees, CSS convention (see linear_gradient and conic_gradient)
 	stops []ColorStop
 }
 
@@ -33,6 +33,8 @@ pub fn stop(position f32, color Color) ColorStop {
 	}
 }
 
+// linear_gradient creates a linear gradient. angle is in degrees clockwise from
+// "up" (CSS convention): 0 goes bottom to top, 90 left to right, 180 top to bottom.
 pub fn linear_gradient(angle f32, stops ...ColorStop) Gradient {
 	return Gradient{
 		kind:  .linear
@@ -41,6 +43,8 @@ pub fn linear_gradient(angle f32, stops ...ColorStop) Gradient {
 	}
 }
 
+// radial_gradient creates a radial gradient from the centre outwards.
+// angle is accepted for symmetry with the other constructors and ignored.
 pub fn radial_gradient(angle f32, stops ...ColorStop) Gradient {
 	return Gradient{
 		kind:  .radial
@@ -49,6 +53,8 @@ pub fn radial_gradient(angle f32, stops ...ColorStop) Gradient {
 	}
 }
 
+// conic_gradient creates a conic gradient sweeping clockwise. angle is the start
+// angle in degrees measured clockwise from 12 o'clock (top).
 pub fn conic_gradient(angle f32, stops ...ColorStop) Gradient {
 	return Gradient{
 		kind:  .conic

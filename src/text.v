@@ -285,7 +285,7 @@ fn (mut ctx Context) draw_text_filled(text string, x f32, y f32, size f32, font 
 		}
 		.gradient {
 			row := ctx.gradients.get(fill.gradient)
-			fill_paint_id = ctx.add_paint(gradient_paint(row, fill.gradient.kind))
+			fill_paint_id = ctx.add_paint(gradient_paint(row, fill.gradient.kind, fill.gradient.angle))
 		}
 		.image {
 			resource := ctx.images.get(fill.image.image.id)

@@ -261,13 +261,17 @@ vec4 resolve_paint(int paint_id, vec2 local_uv) {
     }
 
     float t;
+    float a = d.y;
     if (mode == PAINT_LINEAR) {
-        t = local_uv.x;
+        vec2 dir = vec2(sin(a), -cos(a)); // (0,-1) at 0deg, (1,0) at 90deg, y points down
+        vec2 p = (local_uv - vec2(.5)) * f_size;
+        float span = abs(f_size.x * dir.x) + abs(f_size.y * dir.y);
+        t = 0.5 + dot(p, dir) / max(span, 1e-6);
     } else if (mode == PAINT_RADIAL) {
         t = length(local_uv - vec2(.5)) * 2.;
     } else { // PAINT_CONIC
         vec2 o = local_uv - vec2(.5);
-        t = atan(o.y, o.x) / (2. * PI) + .5;
+        t = fract(atan(o.x, -o.y) / (2. * PI) - a / (2. * PI));
     }
     // d.r is the gradient's row in the gradient texture.
     return texture(sampler2D(grad_tex, smp), vec2(clamp(t, 0., 1.), (d.r + .5) / GRADIENT_ROWS));
