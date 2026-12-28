@@ -2,4 +2,4 @@
 * text=auto
 
 # Exclude kb_text library from stats
-src/thirdparty/kb_text_shape.h -linguist-vendored
+src/thirdparty/kb_text_shape.h linguist-vendored
